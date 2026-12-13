@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClaudeLink</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>ClaudeLink</div>
+  <button id="wsChip" class="chip hidden" title="Click to copy the folder path"></button>
+  <div class="spacer"></div>
+  <span id="conn" class="conn"><span class="dot"></span><span id="connText">connecting…</span></span>
+  <button id="btnSetup" class="btn ghost hidden">Workspace settings</button>
+</header>
+
+<main id="setupView" class="setup hidden">
+  <section class="setup-card">
+    <h1>Link your Claude agents</h1>
+    <p class="lead">Give the team a prompt and one shared folder. A <b>planner</b>, a <b>runner</b> and a <b>creator</b> talk through that folder while you watch everything they say and write.</p>
+    <ol class="steps">
+      <li><b>Create the workspace</b> below.</li>
+      <li>Open three Claude sessions on that folder and paste one <b>launch prompt</b> into each.</li>
+      <li>Watch the conversation and file changes appear live.</li>
+    </ol>
+    <form id="setupForm" autocomplete="off">
+      <label>Project name
+        <input id="fName" placeholder="e.g. Coffee shop landing page">
+      </label>
+      <label>Shared folder
+        <input id="fFolder" class="mono" placeholder="~/claudelink/my-project" required>
+        <span class="hint">Created if it doesn't exist. Existing files are never overwritten.</span>
+      </label>
+      <label>What should the team make? <span class="hint inline">(the prompt)</span>
+        <textarea id="fBrief" rows="7" placeholder="Describe the goal, constraints and what “done” looks like…"></textarea>
+      </label>
+      <div class="row">
+        <button class="btn primary" type="submit" id="fSubmit">Create workspace</button>
+        <button class="btn ghost hidden" type="button" id="fCancel">Back to dashboard</button>
+        <span id="fError" class="error"></span>
+      </div>
+    </form>
+    <div id="recent" class="recent hidden"><h3>Recent workspaces</h3><div id="recentList"></div></div>
+  </section>
+</main>
+
+<main id="dash" class="dash hidden">
+  <aside class="col agents">
+    <div id="doneBanner" class="done hidden">
+      <b>✓ Run finished</b>
+      <p id="doneText"></p>
+      <button id="btnReopen" class="btn small">Reopen run</button>
+    </div>
+    <div id="agentCards"></div>
+    <details class="card brief" open>
+      <summary>Brief</summary>
+      <div id="briefBody" class="md"></div>
+    </details>
+  </aside>
+
+  <section class="col convo">
+    <div class="col-head"><h2>Conversation</h2><span id="msgCount" class="muted"></span></div>
+    <div id="messages" class="messages"></div>
+    <form id="composer" class="composer">
+      <div class="to">
+        <span class="muted">to</span>
+        <select id="toSel"><option value="all">everyone</option><option value="planner">planner</option><option value="runner">runner</option><option value="creator">creator</option></select>
+      </div>
+      <textarea id="msgInput" rows="2" placeholder="Message the agents… (Ctrl/⌘+Enter to send)"></textarea>
+      <button class="btn primary" type="submit">Send</button>
+    </form>
+  </section>
+
+  <section class="col feed">
+    <div class="col-head tabs">
+      <button class="tab active" data-tab="activity">Live activity</button>
+      <button class="tab" data-tab="files">Files <span id="fileCount" class="count"></span></button>
+      <div class="spacer"></div>
+      <div id="filters" class="filters">
+        <button data-f="all" class="active">All</button><button data-f="files">Files</button><button data-f="messages">Messages</button><button data-f="status">Status</button>
+      </div>
+    </div>
+    <div id="activity" class="list"></div>
+    <div id="files" class="list hidden"></div>
+  </section>
+</main>
+
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="modal-head"><div id="modalTitle" class="mono"></div><div class="spacer"></div><button id="modalCopy" class="btn small hidden">Copy</button><button id="modalClose" class="btn small ghost">Close</button></div>
+    <div id="modalSub" class="modal-sub"></div>
+    <div id="modalBody" class="modal-body"></div>
+  </div>
+</div>
+<div id="toast" class="toast hidden"></div>
+<script src="/app.js"></script>
+</body>
+</html>

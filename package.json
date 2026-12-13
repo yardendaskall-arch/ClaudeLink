@@ -1,0 +1,14 @@
+{
+  "name": "claudelink",
+  "version": "1.0.0",
+  "description": "Link several Claude agents (planner, runner, creator) through one shared folder, with a live dashboard of everything they say and write.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "demo": "node scripts/demo.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": { "node": ">=18" },
+  "license": "MIT",
+  "private": true
+}
